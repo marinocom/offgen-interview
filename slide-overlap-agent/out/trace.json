@@ -1,0 +1,232 @@
+[
+  {
+    "slide": 0,
+    "initial_score": 0,
+    "final_score": 0,
+    "steps": [],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 1,
+    "initial_score": 1.204,
+    "final_score": 0,
+    "steps": [
+      {
+        "slide": 1,
+        "target": "text of 'Source label' runs over chart 'Revenue chart'",
+        "action": "move left 'Source label': Rect(500,300 110x48) -> Rect(424,300 110x48)",
+        "action_json": {
+          "type": "SetRect",
+          "element_id": 5,
+          "source": "rule",
+          "reason": "clear 'Revenue chart'",
+          "rect": [
+            424.0,
+            300.0,
+            110.0,
+            48.0
+          ],
+          "label": "move left"
+        },
+        "source": "rule",
+        "score_before": 1.2040000000000002,
+        "score_after": 0.646,
+        "cost": 0.123,
+        "considered": 7,
+        "rejected": {
+          "'Footer' is brand-locked": 3
+        },
+        "needs_review": false
+      },
+      {
+        "slide": 1,
+        "target": "text of 'Body' runs over chart 'Revenue chart'",
+        "action": "narrow box 'Body': Rect(40,120 560x170) -> Rect(40,120 494x170)",
+        "action_json": {
+          "type": "SetRect",
+          "element_id": 3,
+          "source": "rule",
+          "reason": "stay clear of 'Revenue chart'",
+          "rect": [
+            40.0,
+            120.0,
+            494.0,
+            170.0
+          ],
+          "label": "narrow box"
+        },
+        "source": "rule",
+        "score_before": 0.646,
+        "score_after": 0.313,
+        "cost": 0.038,
+        "considered": 3,
+        "rejected": {
+          "'Footer' is brand-locked": 3
+        },
+        "needs_review": false
+      },
+      {
+        "slide": 1,
+        "target": "text of 'Footer' runs over picture 'Logo'",
+        "action": "move up 'Logo': Rect(150,494 100x30) -> Rect(150,462 100x30)",
+        "action_json": {
+          "type": "SetRect",
+          "element_id": 7,
+          "source": "rule",
+          "reason": "clear 'Footer'",
+          "rect": [
+            150.0,
+            462.0,
+            100.0,
+            30.0
+          ],
+          "label": "move up"
+        },
+        "source": "rule",
+        "score_before": 0.313,
+        "score_after": 0,
+        "cost": 0.064,
+        "considered": 2,
+        "rejected": {
+          "'Footer' is brand-locked": 3
+        },
+        "needs_review": false
+      }
+    ],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 2,
+    "initial_score": 1.556,
+    "final_score": 0,
+    "steps": [
+      {
+        "slide": 2,
+        "target": "text of 'Title 1' collides with text of 'Subtitle'",
+        "action": "scale text of 'Title 1' x0.61 (44.0pt -> 27.0pt)",
+        "action_json": {
+          "type": "ScaleText",
+          "element_id": 2,
+          "source": "rule",
+          "reason": "shrink to fit",
+          "scale": 0.614
+        },
+        "source": "rule",
+        "score_before": 1.556,
+        "score_after": 0,
+        "cost": 0.339,
+        "considered": 19,
+        "rejected": {},
+        "needs_review": false
+      }
+    ],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 3,
+    "initial_score": 1.3,
+    "final_score": 0,
+    "steps": [
+      {
+        "slide": 3,
+        "target": "text of 'Body' collides with text of 'Footer'",
+        "action": "split slide: keep 9/18 paragraphs of 'Body', move rest to new slide",
+        "action_json": {
+          "type": "SplitSlide",
+          "element_id": 3,
+          "source": "rule",
+          "reason": "content does not fit one slide",
+          "keep": 9
+        },
+        "source": "rule",
+        "score_before": 1.3,
+        "score_after": 0,
+        "cost": 0.45,
+        "considered": 12,
+        "rejected": {
+          "'Footer' is brand-locked": 1
+        },
+        "needs_review": false
+      }
+    ],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 4,
+    "initial_score": 0,
+    "final_score": 0,
+    "steps": [],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 5,
+    "initial_score": 0,
+    "final_score": 0,
+    "steps": [],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 6,
+    "initial_score": 0.688,
+    "final_score": 0,
+    "steps": [
+      {
+        "slide": 5,
+        "target": "text of 'Left column' collides with text of 'Takeaway banner'",
+        "action": "scale text of 'Left column' x0.87 (22.0pt -> 19.0pt)",
+        "action_json": {
+          "type": "ScaleText",
+          "element_id": 3,
+          "source": "rule",
+          "reason": "shrink to fit",
+          "scale": 0.87
+        },
+        "source": "rule",
+        "score_before": 0.6880000000000001,
+        "score_after": 0,
+        "cost": 0.134,
+        "considered": 14,
+        "rejected": {},
+        "needs_review": false
+      }
+    ],
+    "unresolved": [],
+    "escalated": false
+  },
+  {
+    "slide": 7,
+    "initial_score": 0.191,
+    "final_score": 0,
+    "steps": [
+      {
+        "slide": 6,
+        "target": "'Source caption' text needs 36pt, box has 13pt",
+        "action": "rewrite text of 'Source caption' (needs human review)",
+        "action_json": {
+          "type": "ReplaceText",
+          "element_id": 4,
+          "source": "llm",
+          "reason": "caption cannot grow or shrink further; shorten wording, keep facts",
+          "texts": [
+            "Source: internal sizing model (Q2 2026); 34 bank/insurer interviews in DE, AT; desk research; excl. CH, LI"
+          ]
+        },
+        "source": "llm",
+        "score_before": 0.191,
+        "score_after": 0,
+        "cost": 0.12,
+        "considered": 3,
+        "rejected": {},
+        "needs_review": true
+      }
+    ],
+    "unresolved": [],
+    "escalated": true
+  }
+]
