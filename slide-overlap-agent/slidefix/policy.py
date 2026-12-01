@@ -2,7 +2,7 @@
 
 The policy is deliberately generous: it proposes several plausible fixes and lets the agent's
 simulate-and-score step pick. That keeps the rules simple (no need to know in advance which fix
-is best) and makes adding a new fixer a one-function change.
+is best) and makes adding a new fixer a one-function change
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def _xoverlap(a: Rect, b: Rect) -> bool:
 
 
 def free_bottom(slide: Slide, el: Element, report: Report) -> float:
-    """How far down `el` can grow before hitting something below it (or the slide margin)."""
+    """How far down el can grow before hitting something below it (or the slide margin)."""
     limit = slide.height - MARGIN
     for o in slide.elements:
         if o.id == el.id:
@@ -75,7 +75,7 @@ def free_right(slide: Slide, el: Element, report: Report) -> float:
     return limit
 
 
-# ------------------------------------------------------------------ per-issue proposals
+# ------- per-issue proposals
 def _fix_overflow(slide, el: Element, report) -> list[Action]:
     out: list[Action] = []
     lay = report.layouts[el.id]

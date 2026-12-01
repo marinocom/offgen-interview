@@ -106,7 +106,7 @@ def detect(slide: Slide) -> Report:
     issues: list[Issue] = []
     bounds = slide.bounds
 
-    # 1. per-element checks -------------------------------------------------------------
+    # 1. per-element checks -------
     for el in slide.elements:
         lay = layouts.get(el.id)
         w = ROLE_WEIGHT[el.role]

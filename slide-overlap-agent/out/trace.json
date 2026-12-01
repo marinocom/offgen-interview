@@ -9,63 +9,9 @@
   },
   {
     "slide": 1,
-    "initial_score": 1.204,
+    "initial_score": 1.269,
     "final_score": 0,
     "steps": [
-      {
-        "slide": 1,
-        "target": "text of 'Source label' runs over chart 'Revenue chart'",
-        "action": "move left 'Source label': Rect(500,300 110x48) -> Rect(424,300 110x48)",
-        "action_json": {
-          "type": "SetRect",
-          "element_id": 5,
-          "source": "rule",
-          "reason": "clear 'Revenue chart'",
-          "rect": [
-            424.0,
-            300.0,
-            110.0,
-            48.0
-          ],
-          "label": "move left"
-        },
-        "source": "rule",
-        "score_before": 1.2040000000000002,
-        "score_after": 0.646,
-        "cost": 0.123,
-        "considered": 7,
-        "rejected": {
-          "'Footer' is brand-locked": 3
-        },
-        "needs_review": false
-      },
-      {
-        "slide": 1,
-        "target": "text of 'Body' runs over chart 'Revenue chart'",
-        "action": "narrow box 'Body': Rect(40,120 560x170) -> Rect(40,120 494x170)",
-        "action_json": {
-          "type": "SetRect",
-          "element_id": 3,
-          "source": "rule",
-          "reason": "stay clear of 'Revenue chart'",
-          "rect": [
-            40.0,
-            120.0,
-            494.0,
-            170.0
-          ],
-          "label": "narrow box"
-        },
-        "source": "rule",
-        "score_before": 0.646,
-        "score_after": 0.313,
-        "cost": 0.038,
-        "considered": 3,
-        "rejected": {
-          "'Footer' is brand-locked": 3
-        },
-        "needs_review": false
-      },
       {
         "slide": 1,
         "target": "text of 'Footer' runs over picture 'Logo'",
@@ -84,13 +30,63 @@
           "label": "move up"
         },
         "source": "rule",
-        "score_before": 0.313,
-        "score_after": 0,
+        "score_before": 1.2690000000000001,
+        "score_after": 0.67,
         "cost": 0.064,
-        "considered": 2,
+        "considered": 9,
         "rejected": {
           "'Footer' is brand-locked": 3
         },
+        "needs_review": false
+      },
+      {
+        "slide": 1,
+        "target": "text of 'Source label' runs over chart 'Revenue chart'",
+        "action": "move left 'Source label': Rect(500,300 110x48) -> Rect(424,300 110x48)",
+        "action_json": {
+          "type": "SetRect",
+          "element_id": 5,
+          "source": "rule",
+          "reason": "clear 'Revenue chart'",
+          "rect": [
+            424.0,
+            300.0,
+            110.0,
+            48.0
+          ],
+          "label": "move left"
+        },
+        "source": "rule",
+        "score_before": 0.67,
+        "score_after": 0.11,
+        "cost": 0.123,
+        "considered": 7,
+        "rejected": {},
+        "needs_review": false
+      },
+      {
+        "slide": 1,
+        "target": "'Body' text needs 168pt, box has 163pt",
+        "action": "grow box down 'Body': Rect(40,120 560x170) -> Rect(40,120 560x174)",
+        "action_json": {
+          "type": "SetRect",
+          "element_id": 3,
+          "source": "rule",
+          "reason": "use free space below",
+          "rect": [
+            40.0,
+            120.0,
+            560.0,
+            174.0
+          ],
+          "label": "grow box down"
+        },
+        "source": "rule",
+        "score_before": 0.11,
+        "score_after": 0,
+        "cost": 0.024,
+        "considered": 3,
+        "rejected": {},
         "needs_review": false
       }
     ],
@@ -127,7 +123,7 @@
   },
   {
     "slide": 3,
-    "initial_score": 1.3,
+    "initial_score": 1.7,
     "final_score": 0,
     "steps": [
       {
@@ -142,12 +138,13 @@
           "keep": 9
         },
         "source": "rule",
-        "score_before": 1.3,
+        "score_before": 1.7,
         "score_after": 0,
         "cost": 0.45,
         "considered": 12,
         "rejected": {
-          "'Footer' is brand-locked": 1
+          "'Footer' is brand-locked": 1,
+          "'Logo' is brand-locked": 1
         },
         "needs_review": false
       }
@@ -173,25 +170,63 @@
   },
   {
     "slide": 6,
-    "initial_score": 0.688,
+    "initial_score": 1.32,
     "final_score": 0,
     "steps": [
       {
         "slide": 5,
         "target": "text of 'Left column' collides with text of 'Takeaway banner'",
-        "action": "scale text of 'Left column' x0.87 (22.0pt -> 19.0pt)",
+        "action": "grow box down 'Left column': Rect(40,110 420x200) -> Rect(40,110 420x214) + scale text of 'Left column' x0.89 (22.0pt -> 19.5pt)",
         "action_json": {
-          "type": "ScaleText",
-          "element_id": 3,
+          "type": "Composite",
           "source": "rule",
-          "reason": "shrink to fit",
-          "scale": 0.87
+          "steps": [
+            {
+              "type": "SetRect",
+              "element_id": 3,
+              "source": "rule",
+              "reason": "",
+              "rect": [
+                40.0,
+                110.0,
+                420.0,
+                214.0
+              ],
+              "label": "grow box down"
+            },
+            {
+              "type": "ScaleText",
+              "element_id": 3,
+              "source": "rule",
+              "reason": "",
+              "scale": 0.893
+            }
+          ]
         },
         "source": "rule",
-        "score_before": 0.6880000000000001,
+        "score_before": 1.32,
+        "score_after": 0.23,
+        "cost": 0.146,
+        "considered": 17,
+        "rejected": {},
+        "needs_review": false
+      },
+      {
+        "slide": 5,
+        "target": "'Title 1' text needs 106pt, box has 57pt",
+        "action": "scale text of 'Title 1' x0.91 (44.0pt -> 40.0pt)",
+        "action_json": {
+          "type": "ScaleText",
+          "element_id": 2,
+          "source": "rule",
+          "reason": "shrink to fit",
+          "scale": 0.91
+        },
+        "source": "rule",
+        "score_before": 0.23,
         "score_after": 0,
-        "cost": 0.134,
-        "considered": 14,
+        "cost": 0.102,
+        "considered": 5,
         "rejected": {},
         "needs_review": false
       }
@@ -202,31 +237,11 @@
   {
     "slide": 7,
     "initial_score": 0.191,
-    "final_score": 0,
-    "steps": [
-      {
-        "slide": 6,
-        "target": "'Source caption' text needs 36pt, box has 13pt",
-        "action": "rewrite text of 'Source caption' (needs human review)",
-        "action_json": {
-          "type": "ReplaceText",
-          "element_id": 4,
-          "source": "llm",
-          "reason": "caption cannot grow or shrink further; shorten wording, keep facts",
-          "texts": [
-            "Source: internal sizing model (Q2 2026); 34 bank/insurer interviews in DE, AT; desk research; excl. CH, LI"
-          ]
-        },
-        "source": "llm",
-        "score_before": 0.191,
-        "score_after": 0,
-        "cost": 0.12,
-        "considered": 3,
-        "rejected": {},
-        "needs_review": true
-      }
+    "final_score": 0.191,
+    "steps": [],
+    "unresolved": [
+      "'Source caption' text needs 36pt, box has 13pt"
     ],
-    "unresolved": [],
     "escalated": true
   }
 ]
