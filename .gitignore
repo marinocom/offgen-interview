@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.vscode/
+.idea/
+~$*.pptx
+TALKING_POINTS.md

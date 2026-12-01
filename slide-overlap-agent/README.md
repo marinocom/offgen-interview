@@ -1,6 +1,6 @@
 # slidefix: detecting and repairing text overlaps on slides
 
-A small, working prototype for the question Robin asked: *how would you structure the logic to
+A small, working prototype for the question: *how would you structure the logic to
 detect text overlaps on slides, and how would you use it to build an agent that recognises and
 resolves them?*
 
