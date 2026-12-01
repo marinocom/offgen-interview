@@ -1,10 +1,12 @@
 """Build sample decks with known, seeded defects (and a few traps for false positives).
 
-    python samples/make_samples.py            -> samples/broken_deck.pptx
+    python samples/make_samples.py  toooo  samples/broken_deck.pptx
 
-Each slide's notes say what is wrong with it, so you can check the detector against intent.
-Slide 2 mirrors Figure 2 of the OnBrand-Bench proposal.
+Each slide's notes say what is wrong with it, so you can check the detector against intent
+Slide 2 mirrors Figure 2 of the OnBrand-Bench proposal
 """
+
+
 from __future__ import annotations
 
 import os
@@ -112,7 +114,7 @@ def build(path):
     title_only = prs.slide_layouts[5]
     blank = prs.slide_layouts[6]
 
-    # 1. Clean reference (Figure 2a): must produce ZERO issues.
+    # 1. Clean reference (Figure 2a): must produce ZERO issues
     s = prs.slides.add_slide(title_only)
     title(s, "Q3 market entry: DACH region")
     textbox(s, "Body", 40, 120, 470, 200, ["Three segments growing above 20%", "Pilot with two banks in Q1",
@@ -121,7 +123,7 @@ def build(path):
     brand(s)
     notes(s, "Clean reference. Expected: no issues.")
 
-    # 2. Generated slide with seeded defects (Figure 2b).
+    # 2. Generated slide with seeded defects (Figure 2b)
     s = prs.slides.add_slide(title_only)
     title(s, "Q3 market entry: DACH region")
     textbox(s, "Body", 40, 120, 560, 170, [
@@ -133,7 +135,7 @@ def build(path):
     brand(s, logo_x=150, logo_y=494, lock_logo=False)
     notes(s, "Body overflows into the chart; the source label sits on chart and text; logo covers the footer.")
 
-    # 3. Long title (inherited 44pt, centre-anchored) collides with the subtitle.
+    # 3. Long title (inherited 44pt, centre-anchored) collides with the subtitle
     s = prs.slides.add_slide(title_only)
     title(s, "Why regulatory timelines, partner availability and pricing pressure make a phased DACH entry the safest option")
     textbox(s, "Subtitle", 40, 100, 880, 30, ["Recommendation for the steering committee, 14 November"], size=18)
@@ -142,7 +144,7 @@ def build(path):
     brand(s)
     notes(s, "Title wraps to 3 lines at 44pt, spills out of its box above and below; collides with subtitle.")
 
-    # 4. Too much content: 18 bullets run off the bottom of the slide (needs a split).
+    # 4. Too much content: 18 bullets run off the bottom of the slide (needs a split)
     s = prs.slides.add_slide(title_only)
     title(s, "Workstreams and owners")
     textbox(s, "Body", 40, 110, 880, 370, [f"Workstream {i}: {t} (owner: {o})" for i, (t, o) in enumerate(zip([
@@ -160,7 +162,7 @@ def build(path):
     brand(s)
     notes(s, "18 workstreams: the body needs far more height than the slide has; shrinking within the brand budget is not enough.")
 
-    # 5. Traps: box overlap without ink overlap, callout on a filled shape, shape with own text.
+    # 5. Traps: box overlap without ink overlap, callout on a filled shape, shape with own text
     s = prs.slides.add_slide(title_only)
     title(s, "Three things to remember")
     textbox(s, "Left note", 40, 130, 600, 120, ["Short note"], size=20)        # box is wide, text is short
@@ -177,7 +179,7 @@ def build(path):
     brand(s)
     notes(s, "No real defects. Box-level overlap exists (Left/Right note), but the text does not touch. Expected: no issues.")
 
-    # 6. Translation: German text is ~30% longer and pushes into the takeaway banner.
+    # 6. Translation: German text is ~30% longer and pushes into the takeaway banner
     s = prs.slides.add_slide(title_only)
     title(s, "Markteintritt DACH: Optionen im Vergleich")
     textbox(s, "Left column", 40, 110, 420, 200, [
@@ -192,7 +194,7 @@ def build(path):
     brand(s)
     notes(s, "Left column overflows into the banner (translated text runs longer than its box).")
 
-    # 7. Hard case for the rules: a caption boxed in by chart, logo and footer.
+    # 7. Hard case for the rules: a caption boxed in by chart, logo and footer
     s = prs.slides.add_slide(title_only)
     title(s, "Market size by segment")
     chart(s, 40, 100, 880, 350, name="Segment chart")

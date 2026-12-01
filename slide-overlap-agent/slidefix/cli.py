@@ -1,4 +1,4 @@
-"""Command line entry point.
+"""Command line entry point
 
     python -m slidefix check  deck.pptx            # list issues per slide
     python -m slidefix fix    deck.pptx -o out/    # repair, write fixed deck + report + renders

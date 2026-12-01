@@ -1,4 +1,4 @@
-"""The repair agent: a verify-in-the-loop controller around the detector.
+"""the repair agent: a verify-in-the-loop controller around the detector
 
     observe:  report = detect(slide)
     propose:  candidates = rules(worst issues)  [+ LLM planner when rules run out]
@@ -8,7 +8,7 @@
     repeat until clean, out of budget, or stuck -> escalate to a human with the trace
 
 The detector is the reward function and the verifier at the same time. Nothing is ever
-committed because a model *says* it is better; it is committed because the measurement says so.
+committed because a model *says* it is better; it is committed because the measurement says so
 """
 from __future__ import annotations
 
@@ -23,15 +23,15 @@ from .model import Deck, Slide
 @dataclass
 class Step:
     slide: int
-    target: str                  # issue being addressed
-    action: str                  # human-readable description
+    target: str  # the issue being addressed
+    action: str  # human-readable description
     action_json: dict
-    source: str                  # rule | llm
+    source: str  # rule or llm
     score_before: float
     score_after: float
     cost: float
     considered: int
-    rejected: dict[str, int] = field(default_factory=dict)  # constraint -> count
+    rejected: dict[str, int] = field(default_factory=dict) # constraint -> count
     needs_review: bool = False
 
 
@@ -68,13 +68,13 @@ class Candidate:
 class FixAgent:
     def __init__(self, planner=None, max_steps: int = 10, focus: int = 3,
                  accept_severity: float = 0.0, verbose: bool = False):
-        self.planner = planner          # optional: anything with .propose(slide, report) -> [Action]
+        self.planner = planner     
         self.max_steps = max_steps
-        self.focus = focus              # how many of the worst issues to generate fixes for per step
+        self.focus = focus          # how many of the worst issues to generate fixes for per step
         self.accept_severity = accept_severity
         self.verbose = verbose
 
-    # ------------------------------------------------------------------ core loop
+    # ----- core loop
     def _simulate(self, slide: Slide, action: Action) -> Candidate:
         probe = slide.clone()
         cost = action.cost(probe)

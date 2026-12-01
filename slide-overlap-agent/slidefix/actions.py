@@ -1,11 +1,11 @@
-"""Edit actions the agent can take, plus the hard constraints every action must respect.
+"""Edit actions the agent can take, plus the hard constraints every action must respect
 
 Actions are small, typed and explainable ("move 'Source' 24pt down"). That matters for three
 reasons: the agent can simulate them on a copy of the slide, a human can review the trace, and
-an LLM can be asked to emit them as JSON instead of free-form edits.
+an LLM can be asked to emit them as JSON instead of free-form edits
 
 Each action has a `cost`: a prior on how much it changes the author's design. The agent picks
-the action that minimises   remaining severity + cost,  so it prefers the gentlest fix that works.
+the action that minimises   remaining severity + cost,  so it prefers the gentlest fix that works
 """
 from __future__ import annotations
 
@@ -21,11 +21,11 @@ from .model import Element, Role, Slide
 @dataclass
 class Action:
     element_id: int
-    source: str = field(default="rule", kw_only=True)   # "rule" | "llm"
+    source: str = field(default="rule", kw_only=True)   # "rule" or "llm"
     reason: str = field(default="", kw_only=True)
 
     def apply(self, slide: Slide) -> list[Slide]:
-        """Mutate `slide` in place. Return any new slides created (only SplitSlide does)."""
+        """Mutate slide in place &&  return any new slides created (only SplitSlide does)"""
         raise NotImplementedError
 
     def cost(self, slide: Slide) -> float:
@@ -44,7 +44,7 @@ class Action:
 
 @dataclass
 class SetRect(Action):
-    """Move and/or resize a box. Text reflows automatically on re-layout."""
+    """move and/or resize a box, the text reflows automatically on re-layout"""
     rect: Rect
     label: str = "move/resize"
 
@@ -66,12 +66,12 @@ class SetRect(Action):
 
 @dataclass
 class ScaleText(Action):
-    """Multiply every font size in the element (like PowerPoint's shrink-on-overflow)."""
+    "multiply every font size in the element (like PowerPoint's shrink-on-overflow)"""
     scale: float
 
     def apply(self, slide):
         for p in slide.get(self.element_id).paragraphs:
-            p.size_pt = round(p.size_pt * self.scale * 2) / 2  # half-point steps
+            p.size_pt = round(p.size_pt * self.scale * 2) / 2  #half-point steps
         return []
 
     def cost(self, slide):
@@ -86,7 +86,7 @@ class ScaleText(Action):
 @dataclass
 class ReplaceText(Action):
     """Rewrite paragraph texts (shorten). Only the LLM planner proposes this; it is always
-    flagged for human review because it changes content, not just layout."""
+    flagged for human review because it changes content, not just layout"""
     texts: list[str]
 
     def apply(self, slide):
@@ -96,7 +96,7 @@ class ReplaceText(Action):
         return []
 
     def cost(self, slide):
-        return 0.12  # cheap in layout terms; the real cost is the human review it triggers
+        return 0.12  #cheap in layout terms; the real cost is the human review it triggers
 
     def describe(self, slide):
         return f"rewrite text of '{slide.get(self.element_id).name}' (needs human review)"
@@ -104,8 +104,8 @@ class ReplaceText(Action):
 
 @dataclass
 class SplitSlide(Action):
-    """Keep the first `keep` paragraphs here; move the rest to a continuation slide that
-    repeats the title (+ ' (cont.)') and the locked brand elements (footer, logo)."""
+    """keep the first keep paragraphs here-> move the rest to a continuation slide that
+    repeats the title (+ ' (cont.)') and the locked brand elements (footer, logo)"""
     keep: int
 
     def apply(self, slide):
@@ -164,7 +164,7 @@ class Composite(Action):
         return {"type": "Composite", "source": self.source, "steps": [s.to_dict() for s in self.steps]}
 
 
-# ------------------------------------------------------------------ hard constraints
+# ---- hard constraints
 SLIDE_MARGIN = 0.0
 
 
